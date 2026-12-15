@@ -4,9 +4,9 @@
   import * as config from '$lib/config';
   import * as content from '$lib/content';
 
-  let bannerCompleted: boolean;
-  let contactsCompleted: boolean;
-  let footerCompleted: boolean;
+  let bannerCompleted = $state(false);
+  let contactsCompleted = $state(false);
+  let footerCompleted = $state(false);
 </script>
 
 <svelte:head>
@@ -17,4 +17,4 @@
 <TerminalList start={bannerCompleted} list={content.contacts} bind:completed={contactsCompleted} />
 <Terminal start={contactsCompleted} message={content.footer} bind:completed={footerCompleted} />
 <Terminal start={footerCompleted} message={content.prompt} bind:completed={bannerCompleted} />
-<span class="cursor" />
+<span class="cursor"></span>

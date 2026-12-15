@@ -1,45 +1,29 @@
 <script lang="ts">
   import { animationTick } from '$lib/config';
-  import { onDestroy } from 'svelte';
   import { linear } from 'svelte/easing';
-  import { tweened, type Tweened } from 'svelte/motion';
+  import { Tween } from 'svelte/motion';
 
-  export let start = false;
-  export let message: string;
-  export let completed = false;
+  type Props = {
+    start?: boolean;
+    message: string;
+    completed?: boolean;
+  };
 
-  let cleanup = undefined as (() => void) | undefined;
+  let { start = false, message, completed = $bindable(false) }: Props = $props();
 
-  const duration = message.length * animationTick;
+  const position = new Tween(0, { easing: linear });
 
-  let positionStore: Tweened<number> | undefined;
-  let position = 0;
-
-  onDestroy(() => {
-    if (cleanup) cleanup();
+  $effect(() => {
+    if (start) {
+      position.set(message.length, { duration: message.length * animationTick });
+    }
   });
 
-  $: {
-    if (cleanup) cleanup();
-
-    if (start) {
-      positionStore = tweened(0, {
-        duration,
-        easing: linear,
-      });
-
-      cleanup = positionStore.subscribe((value) => {
-        position = value;
-        if (value === message.length) {
-          completed = true;
-        }
-      });
-
-      positionStore.set(message.length);
+  $effect(() => {
+    if (start && position.current === message.length) {
+      completed = true;
     }
-  }
+  });
 </script>
 
-<pre>
-  {message.slice(0, position)}
-</pre>
+<pre>{`  ${message.slice(0, position.current)}\n`}</pre>

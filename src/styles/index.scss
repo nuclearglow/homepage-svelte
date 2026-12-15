@@ -1,9 +1,9 @@
-@import 'modules/fonts';
-@import 'modules/variables';
-@import 'modules/animations';
+@use 'modules/fonts';
+@use 'modules/variables' as *;
+@use 'modules/animations';
 
-@import 'modules/display';
-@import 'modules/terminal';
+@use 'modules/display';
+@use 'modules/terminal';
 
 body,
 html {

@@ -1,6 +1,8 @@
 <script lang="ts">
   import '../styles/_reset.css';
   import '../styles/index.scss';
+
+  let { children } = $props();
 </script>
 
 <div class="display">
@@ -10,7 +12,7 @@
       <div class="envelope">
         <main class="terminal">
           <div class="content">
-            <slot />
+            {@render children()}
           </div>
         </main>
       </div>
