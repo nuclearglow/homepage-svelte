@@ -14,9 +14,9 @@ export const banner = `
 > Nice to meet you!
 
 > I'm Sven Vowe
-\t* full stack lead web dev
-\t* software engineer
-\t* IT freelancer
+\t* Principal Consultant (IT/AI)
+\t* Software Engineer
+\t* Full Stack Platform Developer
 
 > Reach me here:`;
 
@@ -36,10 +36,6 @@ export const contacts: LinkItem[] = [
   {
     text: '\t* linkedin',
     link: 'https://www.linkedin.com/in/svenvowe/',
-  },
-  {
-    text: '\t* gulp',
-    link: 'https://www.gulp.de/gulp2/home/profil/6hpm75x1o6?5',
   },
   {
     text: '\t* xing',

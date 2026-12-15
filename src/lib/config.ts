@@ -4,7 +4,7 @@ import { dev } from '$app/environment';
 export const title = 'Welcome';
 
 /** Animation Settings */
-export const animationTick = 25;
+export const animationTick = 10;
 
 /** Server */
 // TODO: change to: https://rpg.svenvowe.de/
