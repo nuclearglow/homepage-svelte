@@ -1,6 +1,7 @@
 <script lang="ts">
   import Terminal from '$lib/components/Terminal.svelte';
   import type { LinkItem } from '$lib/types';
+  import { untrack } from 'svelte';
 
   type Props = {
     start?: boolean;
@@ -10,21 +11,20 @@
 
   let { start = false, list, completed = $bindable(false) }: Props = $props();
 
-  let completedItem = 0;
+  let completedItems = $state(untrack(() => list.map(() => false)));
 
   $effect(() => {
-    if (completedItem === list.length) {
+    if (start && completedItems.every(Boolean)) {
       completed = true;
-      console.log('completed');
     }
   });
 </script>
 
 {#if start}
   <span class="list">
-    {#each list as item}
+    {#each list as item, index}
       <a target="_blank" rel="noopener noreferrer" href={item.link}>
-        <Terminal start={true} message={item.text} />
+        <Terminal start={true} message={item.text} bind:completed={completedItems[index]} />
       </a>
     {/each}
   </span>

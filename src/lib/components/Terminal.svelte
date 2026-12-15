@@ -7,9 +7,10 @@
     start?: boolean;
     message: string;
     completed?: boolean;
+    inline?: boolean;
   };
 
-  let { start = false, message, completed = $bindable(false) }: Props = $props();
+  let { start = false, message, completed = $bindable(false), inline = false }: Props = $props();
 
   const position = new Tween(0, { easing: linear });
 
@@ -26,4 +27,4 @@
   });
 </script>
 
-<pre>{`  ${message.slice(0, position.current)}\n`}</pre>
+<pre>{`${inline ? '' : '  '}${message.slice(0, position.current)}${inline ? '' : '\n'}`}</pre>

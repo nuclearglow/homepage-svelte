@@ -16,5 +16,5 @@
 <Terminal start={true} message={content.banner} bind:completed={bannerCompleted} />
 <TerminalList start={bannerCompleted} list={content.contacts} bind:completed={contactsCompleted} />
 <Terminal start={contactsCompleted} message={content.footer} bind:completed={footerCompleted} />
-<Terminal start={footerCompleted} message={content.prompt} bind:completed={bannerCompleted} />
+<Terminal start={footerCompleted} message={content.prompt} inline />
 <span class="cursor"></span>
